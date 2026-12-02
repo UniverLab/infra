@@ -17,7 +17,6 @@ and applies only what it touches.
 | `access` | Cloudflare Access applications and Turnstile widgets |
 | `pages` | Pages projects `univerlab` and `quorum`: settings, bindings, plain variables |
 | `workers` | Every Workers custom domain and route (get, install, graphs, announcements, remote). `wrangler.toml` files declare none |
-| `atmosferas` | The `atmosferas` Pages project (personal project, kept apart) |
 
 `shared/` holds the provider and variables every stack links to.
 

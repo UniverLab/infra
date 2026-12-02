@@ -9,7 +9,7 @@ on:
         description: Stack to apply (or "all")
         required: true
         type: choice
-        options: [all, dns, storage, access, pages, workers, atmosferas]
+        options: [all, dns, storage, access, pages, workers]
 
 permissions:
   contents: read
