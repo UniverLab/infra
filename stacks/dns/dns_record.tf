@@ -255,6 +255,19 @@ resource "cloudflare_dns_record" "apex_txt_2" {
 }
 
 
+resource "cloudflare_dns_record" "tiktok_verification_txt" {
+  comment  = "TikTok Developers domain verification for univerlab.org"
+  content  = "\"tiktok-developers-site-verification=UTEZGI9BSpdszTP37dXHnnk7bcbCM6r5\""
+  name     = "univerlab.org"
+  proxied  = false
+  tags     = []
+  ttl      = 3600
+  type     = "TXT"
+  zone_id  = var.zone_id
+  settings = {}
+}
+
+
 resource "cloudflare_dns_record" "announcements_aaaa" {
   content  = "100::"
   name     = "announcements.univerlab.org"
