@@ -30,6 +30,17 @@ resource "cloudflare_zero_trust_access_application" "univerlab_audits" {
     { type = "public", uri = "univerlab.org/es/sign/*" },
     { type = "public", uri = "univerlab.org/api/sign-file" },
     { type = "public", uri = "univerlab.org/api/sign-complete" },
+    # The admin console on its own subdomain shares this same application
+    # (and therefore the same AUD) as the legacy univerlab.org/admin* paths.
+    { type = "public", uri = "admin.univerlab.org/*" },
+    # Post-cutover cleanup (separate PR, only once admin.univerlab.org is
+    # verified live): remove the legacy univerlab.org/admin,
+    # univerlab.org/es/admin, univerlab.org/api/admin-audits,
+    # univerlab.org/api/admin-visibility, univerlab.org/api/admin-remove and
+    # univerlab.org/api/admin-analytics destinations above. Keep
+    # univerlab.org/audits, univerlab.org/sign/*, univerlab.org/es/sign/*,
+    # univerlab.org/api/sign-file and univerlab.org/api/sign-complete:
+    # external clients and signers still use those on univerlab.org.
   ]
   # App-scoped policy "Any verified email; the site checks each audit's list":
   # Access lets any verified email in, the site checks each audit's own list.
