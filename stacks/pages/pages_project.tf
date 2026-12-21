@@ -65,6 +65,13 @@ resource "cloudflare_pages_project" "univerlab" {
       usage_model = "standard"
     }
   }
+
+  # SIGN_BOOKING_SECRET is the HMAC shared with the booking worker. It is set
+  # out of band (univerlab's deploy-booking secret), not from this repo, so
+  # Terraform must leave it as it is instead of rewriting its type.
+  lifecycle {
+    ignore_changes = [deployment_configs.production.env_vars["SIGN_BOOKING_SECRET"]]
+  }
 }
 
 
