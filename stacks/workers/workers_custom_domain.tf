@@ -53,3 +53,15 @@ resource "cloudflare_workers_custom_domain" "booking_univerlab_org" {
   zone_id          = var.zone_id
   zone_name        = "univerlab.org"
 }
+
+
+resource "cloudflare_workers_custom_domain" "status_univerlab_org" {
+  account_id       = var.account_id
+  enabled          = true
+  environment      = "production"
+  hostname         = "status.univerlab.org"
+  previews_enabled = false
+  service          = "univerlab-status"
+  zone_id          = var.zone_id
+  zone_name        = "univerlab.org"
+}

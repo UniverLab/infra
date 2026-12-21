@@ -314,3 +314,17 @@ resource "cloudflare_dns_record" "install_aaaa" {
   zone_id  = var.zone_id
   settings = {}
 }
+
+
+resource "cloudflare_dns_record" "admin_cname" {
+  content = "univerlab.pages.dev"
+  name    = "admin.univerlab.org"
+  proxied = true
+  tags    = []
+  ttl     = 1
+  type    = "CNAME"
+  zone_id = var.zone_id
+  settings = {
+    flatten_cname = false
+  }
+}
