@@ -68,9 +68,16 @@ resource "cloudflare_pages_project" "univerlab" {
 
   # SIGN_BOOKING_SECRET is the HMAC shared with the booking worker. It is set
   # out of band (univerlab's deploy-booking secret), not from this repo, so
-  # Terraform must leave it as it is instead of rewriting its type.
+  # Terraform must leave it as it is instead of rewriting its type. The WA_*
+  # values open the WhatsApp worker's admin endpoints and match the worker's
+  # own secrets (univerlab's deploy-whatsapp), so they are set the same way.
   lifecycle {
-    ignore_changes = [deployment_configs.production.env_vars["SIGN_BOOKING_SECRET"]]
+    ignore_changes = [
+      deployment_configs.production.env_vars["SIGN_BOOKING_SECRET"],
+      deployment_configs.production.env_vars["WA_API_URL"],
+      deployment_configs.production.env_vars["WA_CONTACTS_SECRET"],
+      deployment_configs.production.env_vars["WA_USAGE_SECRET"],
+    ]
   }
 }
 
