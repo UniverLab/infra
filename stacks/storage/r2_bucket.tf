@@ -59,8 +59,3 @@ resource "cloudflare_r2_bucket_lifecycle" "univerlab_facet_staging" {
     }
   }]
 }
-
-import {
-  to = cloudflare_r2_bucket.univerlab_facet_staging
-  id = "${var.account_id}/univerlab-facet-staging/default"
-}
